@@ -39,6 +39,7 @@ import type { ShellSearchResultsHandle } from "@/components/shell/shell-search-r
 import { StartMenu } from "@/components/shell/start-menu";
 import { PropertiesDialog } from "@/components/system/properties-dialog";
 import { Taskbar } from "@/components/shell/taskbar";
+import { PhotoWidget } from "@/components/widgets/photo-widget";
 import { TrayFlyouts } from "@/components/shell/tray-flyouts";
 import { WindowHost } from "@/components/shell/window-host";
 import { useShellAiSearch } from "@/hooks/use-shell-ai-search";
@@ -539,6 +540,7 @@ export function DesktopShell() {
         onImportFiles={importFilesIntoDesktop}
       />
 
+      <PhotoWidget />
       <WindowHost />
       <DragLayer />
 
