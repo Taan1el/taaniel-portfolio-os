@@ -1,0 +1,33 @@
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 8px;
+}
+
+.game:first-child {
+  grid-column: 1 / -1;
+  background: color-mix(in srgb, #289c77 12%, transparent);
+}
+
+.game h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.game p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

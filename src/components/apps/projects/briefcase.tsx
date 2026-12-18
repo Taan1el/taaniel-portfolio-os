@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wrench } from "lucide-react";
+import { Wrench, type LucideIcon } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { cn } from "@/lib/utils";
 import { useSystemSettingsStore } from "@/stores/system-settings-store";
@@ -11,6 +11,7 @@ export interface BriefcasePocket {
   detail: string;
   image?: string;
   imageAlt?: string;
+  icon?: LucideIcon;
 }
 
 const OPEN_DELAY_MS = 450;
@@ -53,7 +54,7 @@ export function Briefcase({
                     <SafeImage src={pocket.image} alt={pocket.imageAlt ?? ""} />
                   ) : (
                     <span className="briefcase__sheet-blank" aria-hidden="true">
-                      <Wrench size={36} />
+                      {pocket.icon ? <pocket.icon size={36} /> : <Wrench size={36} />}
                     </span>
                   )}
                 </span>

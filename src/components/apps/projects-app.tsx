@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { ArrowLeft, ExternalLink, FileText, FolderOpen, Image as ImageIcon } from "lucide-react";
+import { getAppDefinition } from "@/lib/app-registry";
+import { originalGameIds, primaryGameIds, boardGameIds } from "@/lib/games";
+import styles from "./projects-app.module.css";
+import { ArrowLeft, ExternalLink, FileText, FolderOpen, Gamepad2, Image as ImageIcon, Play } from "lucide-react";
 import { AppContent, AppScaffold } from "@/components/apps/app-layout";
 import { Briefcase } from "@/components/apps/projects/briefcase";
 import { portfolioBuilt } from "@/data/portfolio-built";
@@ -17,6 +20,42 @@ function heroVirtualFilename(heroUrl: string) {
 }
 
 const ENGINEERING_POCKET = "how-it-was-built";
+const PLAYABLE_POCKET = "playable-projects";
+
+function PlayableProjects() {
+  const launchApp = useSystemStore((state) => state.launchApp);
+  return (
+    <section>
+      <h2>Playable projects</h2>
+      <div className={styles.games}>
+        {[...originalGameIds, ...primaryGameIds, ...boardGameIds].map((appId) => {
+          const game = getAppDefinition(appId);
+          if (!game) return null;
+          const Icon = game.icon;
+          return (
+            <article key={appId} className={styles.game}>
+              <Icon size={32} />
+              <div>
+                {appId === "next-stop" && <span className="eyebrow">By Taaniel</span>}
+                <h3>{game.title}</h3>
+                <p>{game.description}</p>
+              </div>
+              <button
+                type="button"
+                className="pill-button"
+                aria-label={`Play ${game.title}`}
+                onClick={() => launchApp({ appId })}
+              >
+                <Play size={14} aria-hidden="true" />
+                Play
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 function ProjectDetail({ project }: { project: FeaturedProject }) {
   const nodes = useFileSystemStore((state) => state.nodes);
@@ -193,6 +232,7 @@ export function ProjectsApp({ window }: AppComponentProps) {
               image: entry.hero,
               imageAlt: entry.heroAlt ?? entry.title,
             })),
+            { id: PLAYABLE_POCKET, label: "Playable projects", detail: "Next Stop and bundled games", icon: Gamepad2 },
             { id: ENGINEERING_POCKET, label: "How this OS was built", detail: "Engineering notes" },
           ]}
           onOpenPocket={(id) => {
@@ -212,7 +252,7 @@ export function ProjectsApp({ window }: AppComponentProps) {
             <ArrowLeft size={15} aria-hidden="true" />
             Back to the briefcase
           </button>
-          {project ? <ProjectDetail project={project} /> : <EngineeringNotes />}
+          {pocket === PLAYABLE_POCKET ? <PlayableProjects /> : project ? <ProjectDetail project={project} /> : <EngineeringNotes />}
         </div>
       </AppContent>
     </AppScaffold>
