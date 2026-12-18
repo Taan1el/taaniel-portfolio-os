@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
-import { Search, Trash2, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, Search, Trash2, X } from "lucide-react";
+import { photographyAssets } from "@/data/portfolio";
+import type { FileSystemRecord } from "@/types/system";
 import { displayHost, SiteBadge } from "@/components/apps/browser/site-badge";
 import { useBrowserStore } from "@/stores/browser-store";
 
@@ -7,7 +9,20 @@ interface PageProps {
   onVisit: (address: string) => void;
 }
 
-export function NewTabPage({ onVisit }: PageProps) {
+interface NewTabProps extends PageProps {
+  nodes: FileSystemRecord;
+  index: number;
+  setIndex: (index: number) => void;
+}
+
+export function NewTabPage({ onVisit, nodes, index, setIndex }: NewTabProps) {
+  const photos = useMemo(() => photographyAssets.flatMap(({ title, src }) => {
+    const path = `/Media/Photography/${title}.${src.endsWith(".png") ? "png" : "jpg"}`;
+    const node = nodes[path];
+    return node?.kind === "file" && node.source === src ? [{ title, src, path }] : [];
+  }), [nodes]);
+  const position = photos.length ? index % photos.length : 0;
+  const photo = photos[position];
   const favorites = useBrowserStore((state) => state.favorites);
   const history = useBrowserStore((state) => state.history);
   const [query, setQuery] = useState("");
@@ -19,24 +34,45 @@ export function NewTabPage({ onVisit }: PageProps) {
 
   return (
     <div className="w11-newtab">
-      <form
-        className="w11-newtab__search"
-        role="search"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (query.trim()) onVisit(query);
-        }}
-      >
-        <Search size={18} aria-hidden="true" />
-        <input
-          // eslint-disable-next-line jsx-a11y/no-autofocus
-          autoFocus
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search the web or type a URL"
-          aria-label="Search the web or type a URL"
-        />
-      </form>
+      <div className="w11-newtab__cover">
+        {photo && <img key={photo.src} src={photo.src} alt="" decoding="async" />}
+        <form
+          className="w11-newtab__search"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (query.trim()) onVisit(query);
+          }}
+        >
+          <Search size={18} aria-hidden="true" />
+          <input
+            // eslint-disable-next-line jsx-a11y/no-autofocus
+            autoFocus
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search the web or type a URL"
+            aria-label="Search the web or type a URL"
+          />
+        </form>
+        {photo && (
+          <div className="w11-newtab__photos" role="group" aria-label="Photography by Taaniel Vananurm">
+            <button type="button" onClick={() => onVisit(photo.path)} title="Open photograph">
+              <Camera size={16} aria-hidden="true" />
+              <span aria-live="polite">{photo.title}</span>
+            </button>
+            {photos.length > 1 && <>
+              <button type="button" aria-label="Previous photo" title="Previous photo"
+                onClick={() => setIndex((position + photos.length - 1) % photos.length)}>
+                <ChevronLeft size={18} />
+              </button>
+              <button type="button" aria-label="Next photo" title="Next photo"
+                onClick={() => setIndex((position + 1) % photos.length)}>
+                <ChevronRight size={18} />
+              </button>
+            </>}
+          </div>
+        )}
+      </div>
 
       {favorites.length > 0 ? (
         <section className="w11-newtab__links" aria-label="Quick links">

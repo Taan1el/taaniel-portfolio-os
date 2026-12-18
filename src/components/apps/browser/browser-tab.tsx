@@ -35,6 +35,7 @@ const PROXY_OPTIONS: Array<{ mode: ProxyMode; label: string }> = [
 
 /** One browser tab: its own history, toolbar and page. Hidden tabs stay mounted so their pages keep running. */
 export function BrowserTab({ tabId, active, initialAddress, nodes, onMeta, onNewTab }: BrowserTabProps) {
+  const [photoIndex, setPhotoIndex] = useState(0);
   const {
     address,
     setAddress,
@@ -186,7 +187,9 @@ export function BrowserTab({ tabId, active, initialAddress, nodes, onMeta, onNew
 
       <section className="browser-app__viewport w11-browser__viewport">
         {isInternal ? (
-          currentUrl === HISTORY_URL ? <HistoryPage onVisit={visit} /> : <NewTabPage onVisit={visit} />
+          currentUrl === HISTORY_URL ? <HistoryPage onVisit={visit} /> : (
+            <NewTabPage onVisit={visit} nodes={nodes} index={photoIndex} setIndex={setPhotoIndex} />
+          )
         ) : (
           <BrowserViewport
             document={resolvedDocument}

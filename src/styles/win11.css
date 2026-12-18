@@ -1801,7 +1801,68 @@
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  padding: 12vh 24px 32px;
+  padding: 0 0 32px;
+}
+
+.w11-newtab > * {
+  flex-shrink: 0;
+  max-width: calc(100% - 32px);
+}
+
+.w11-newtab__cover {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  height: clamp(196px, 42%, 360px);
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+}
+
+.w11-newtab__cover img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.w11-newtab__photos {
+  position: absolute;
+  bottom: 12px;
+  inset-inline: 12px;
+  display: flex;
+  gap: 4px;
+}
+
+.w11-newtab__photos button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  background: rgb(10 14 18 / 82%);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.w11-newtab__photos button:first-child {
+  margin-right: auto;
+}
+
+.w11-newtab__photos button:hover {
+  background: #10191f;
+}
+
+.w11-newtab__photos button:focus-visible {
+  outline: 2px solid white;
+  box-shadow: 0 0 0 4px black;
 }
 
 .w11-newtab__search {
@@ -1831,6 +1892,10 @@
   font: inherit;
   font-size: 15px;
   outline: none;
+}
+
+.w11-newtab__search input::placeholder {
+  color: #bfc4cb;
 }
 
 .w11-newtab__links {
@@ -1912,7 +1977,7 @@
 }
 
 .w11-newtab__note {
-  max-width: 520px;
+  max-width: min(520px, 100% - 32px);
   margin: 0;
   color: var(--w11-text-2);
   font-size: 12px;
