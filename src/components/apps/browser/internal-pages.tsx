@@ -4,6 +4,17 @@ import { photographyAssets } from "@/data/portfolio";
 import type { FileSystemRecord } from "@/types/system";
 import { displayHost, SiteBadge } from "@/components/apps/browser/site-badge";
 import { useBrowserStore } from "@/stores/browser-store";
+import styles from "./background.module.css";
+
+const backgroundKey = "browser.newTab.background";
+
+function readBackground() {
+  try {
+    return localStorage.getItem(backgroundKey) ?? "gallery";
+  } catch {
+    return "gallery";
+  }
+}
 
 interface PageProps {
   onVisit: (address: string) => void;
@@ -21,8 +32,11 @@ export function NewTabPage({ onVisit, nodes, index, setIndex }: NewTabProps) {
     const node = nodes[path];
     return node?.kind === "file" && node.source === src ? [{ title, src, path }] : [];
   }), [nodes]);
+  const [background, setBackground] = useState(readBackground);
+  const pinned = photos.find((item) => item.src === background);
+  const mode = pinned?.src ?? (background === "plain" ? "plain" : "gallery");
   const position = photos.length ? index % photos.length : 0;
-  const photo = photos[position];
+  const photo = mode === "plain" ? undefined : pinned ?? photos[position];
   const favorites = useBrowserStore((state) => state.favorites);
   const history = useBrowserStore((state) => state.history);
   const [query, setQuery] = useState("");
@@ -36,6 +50,27 @@ export function NewTabPage({ onVisit, nodes, index, setIndex }: NewTabProps) {
     <div className="w11-newtab">
       <div className="w11-newtab__cover">
         {photo && <img key={photo.src} src={photo.src} alt="" decoding="async" />}
+        <label className={styles.picker}>
+          Background
+          <select
+            value={mode}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
+              setBackground(value);
+              try {
+                localStorage.setItem(backgroundKey, value);
+              } catch {
+                // Keep the current selection when storage is unavailable.
+              }
+            }}
+          >
+            <option value="gallery">Gallery</option>
+            <option value="plain">Plain</option>
+            {photos.map((item) => (
+              <option key={item.src} value={item.src} label={item.title} />
+            ))}
+          </select>
+        </label>
         <form
           className="w11-newtab__search"
           role="search"
@@ -60,7 +95,7 @@ export function NewTabPage({ onVisit, nodes, index, setIndex }: NewTabProps) {
               <Camera size={16} aria-hidden="true" />
               <span aria-live="polite">{photo.title}</span>
             </button>
-            {photos.length > 1 && <>
+            {!pinned && photos.length > 1 && <>
               <button type="button" aria-label="Previous photo" title="Previous photo"
                 onClick={() => setIndex((position + photos.length - 1) % photos.length)}>
                 <ChevronLeft size={18} />

@@ -5,6 +5,33 @@ import { NewTabPage } from "./internal-pages";
 
 afterEach(cleanup);
 
+it("restores pinned and plain backgrounds and falls back when a photo disappears", () => {
+  const nodes = buildSeedFileSystem();
+  const page = (files = nodes) => <NewTabPage nodes={files} onVisit={vi.fn()} index={0} setIndex={vi.fn()} />;
+  const picker = () => screen.getByRole<HTMLSelectElement>("combobox");
+  const choose = (value: string) => fireEvent.change(picker(), { target: { value } });
+  const first = render(page());
+  try {
+    choose(picker().options[3].value);
+    const src = picker().value;
+    first.unmount();
+    const second = render(page());
+    expect(second.container.querySelector("img")?.getAttribute("src")).toBe(src);
+    second.rerender(page({}));
+    expect(picker().value).toBe("gallery");
+    second.rerender(page());
+    choose("plain");
+    second.unmount();
+    const third = render(page());
+    expect(picker().value).toBe("plain");
+    expect(third.container.querySelector(".w11-newtab__cover img")).toBeNull();
+    choose("gallery");
+    expect(screen.getByLabelText("Next photo")).toBeTruthy();
+  } finally {
+    localStorage.removeItem("browser.newTab.background");
+  }
+});
+
 it("wraps through the photo collection and opens the selected local file", () => {
   const visit = vi.fn();
   const nodes = buildSeedFileSystem();
