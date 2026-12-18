@@ -63,5 +63,14 @@
     top: auto;
     bottom: 76px;
     right: 8px;
+    max-width: min(280px, 100% - 112px);
+  }
+
+  .photo-widget figcaption {
+    gap: 2px;
+  }
+
+  .photo-widget img {
+    max-height: 23vh;
   }
 }
