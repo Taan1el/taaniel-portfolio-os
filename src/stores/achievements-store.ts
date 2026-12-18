@@ -11,9 +11,11 @@ export interface Achievement {
   app?: AppId;
   /** Kept hidden until found. */
   secret?: boolean;
+  hint?: string;
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
+  { id: "gallery", title: "From frame to desktop", description: "Set a wallpaper from Photos.", secret: true, hint: "A photo can live outside its frame." },
   { id: "files", title: "Spring cleaning", description: "Open File Explorer.", app: "files" },
   { id: "terminal", title: "Command line native", description: "Open the Terminal.", app: "terminal" },
   { id: "code", title: "Ship it", description: "Open Code.", app: "editor" },
@@ -25,7 +27,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "python", title: "Pythonista", description: "Run Python in the Terminal.", secret: true },
   { id: "sudo", title: "Nice try", description: "Ask for sudo.", secret: true },
   { id: "matrix", title: "Follow the white rabbit", description: "Enter the matrix.", secret: true },
-  { id: "retro", title: "Back to 1995", description: "Pick the Retro theme.", secret: true },
+  { id: "retro", title: "Back to 1995", description: "Pick the Retro theme.", secret: true, hint: "Look for a different decade in Settings." },
 ];
 
 const KNOWN = new Set(ACHIEVEMENTS.map((achievement) => achievement.id));

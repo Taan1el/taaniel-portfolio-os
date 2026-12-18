@@ -16,6 +16,7 @@ import { useFileSystemStore } from "@/stores/filesystem-store";
 import { useProcessStore } from "@/stores/process-store";
 import { useSystemStore } from "@/stores/system-store";
 import { useWindowStore } from "@/stores/window-store";
+import { unlockAchievement } from "@/stores/achievements-store";
 import type { AppComponentProps, VirtualFile } from "@/types/system";
 
 const PANZOOM_CONFIG = {
@@ -176,7 +177,11 @@ export function PhotoViewerApp({ window }: AppComponentProps) {
               <button
                 type="button"
                 className="pill-button"
-                onClick={() => file.source && setWallpaperImage(file.source)}
+                onClick={() => {
+                  if (!file.source) return;
+                  setWallpaperImage(file.source);
+                  unlockAchievement("gallery");
+                }}
               >
                 Set as wallpaper
               </button>

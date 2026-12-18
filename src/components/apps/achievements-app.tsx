@@ -24,7 +24,7 @@ export function AchievementsApp({ window: appWindow }: AppComponentProps) {
                 {earned ? <Trophy size={20} aria-hidden="true" /> : <Lock size={20} aria-hidden="true" />}
                 <div>
                   <strong>{hidden ? "Secret" : achievement.title}</strong>
-                  <p>{hidden ? "Keep exploring. The terminal knows a few tricks." : achievement.description}</p>
+                  <p>{hidden ? achievement.hint ?? "The terminal knows a few tricks." : achievement.description}</p>
                 </div>
                 <span className="sr-only">{earned ? "Found" : "Not found yet"}</span>
               </li>
