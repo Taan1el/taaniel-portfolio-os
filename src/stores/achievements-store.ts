@@ -15,6 +15,7 @@ export interface Achievement {
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
+  { id: "tour", title: "Grand tour", description: "Finish the portfolio tour from About." },
   { id: "gallery", title: "From frame to desktop", description: "Set a wallpaper from Photos.", secret: true, hint: "A photo can live outside its frame." },
   { id: "files", title: "Spring cleaning", description: "Open File Explorer.", app: "files" },
   { id: "terminal", title: "Command line native", description: "Open the Terminal.", app: "terminal" },

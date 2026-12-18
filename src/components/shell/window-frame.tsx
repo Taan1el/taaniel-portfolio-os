@@ -1,5 +1,6 @@
 import { Suspense, forwardRef, useEffect, useImperativeHandle, useRef, useState, type MouseEvent } from "react";
 import { SnapFlyout } from "@/components/shell/snap-flyout";
+import { PortfolioTour } from "./portfolio-tour";
 import { LEFT_HALF, RIGHT_HALF, zoneBounds, type SnapZone } from "@/lib/snap-layouts";
 import { unlockAchievement } from "@/stores/achievements-store";
 import { useShellStore } from "@/stores/shell-store";
@@ -318,6 +319,7 @@ export const WindowFrame = forwardRef<HTMLElement, WindowFrameProps>(function Wi
             </div>
           </header>
 
+          <PortfolioTour windowId={window.id} />
           <div className="window-frame__body">
             <Suspense fallback={<div className="app-loading-skeleton" role="status" aria-label="Loading application" />}>
               <TitlebarSlotContext.Provider value={titlebarTabs ? titlebarSlot : null}>

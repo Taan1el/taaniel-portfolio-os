@@ -1,0 +1,33 @@
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: #192923;
+  color: #fff;
+  font-size: 13px;
+}
+
+.bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+}
+
+.bar button:disabled { opacity: 0.4; }
+.bar button:enabled:hover { background: #395347; color: white; }
+.bar button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.bar .next {
+  margin-left: auto;
+  padding: 0 10px;
+  background: #a4efd1;
+  color: #10251c;
+}

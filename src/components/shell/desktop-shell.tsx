@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { useShallow } from "zustand/react/shallow";
 import {
   ClipboardPaste,
+  Compass,
   FilePlus2,
   FolderOpen,
   FolderPlus,
@@ -40,6 +41,7 @@ import { StartMenu } from "@/components/shell/start-menu";
 import { PropertiesDialog } from "@/components/system/properties-dialog";
 import { Taskbar } from "@/components/shell/taskbar";
 import { PhotoWidget } from "@/components/widgets/photo-widget";
+import { startTour } from "./portfolio-tour";
 import { TrayFlyouts } from "@/components/shell/tray-flyouts";
 import { WindowHost } from "@/components/shell/window-host";
 import { useShellAiSearch } from "@/hooks/use-shell-ai-search";
@@ -379,6 +381,7 @@ export function DesktopShell() {
       y: event.clientY,
       title: "Desktop",
       actions: [
+        { id: "tour", label: "Take the portfolio tour", icon: Compass, onSelect: startTour },
         {
           id: "new-folder",
           label: "New folder",

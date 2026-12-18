@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download, FolderOpen, Mail } from "lucide-react";
+import { ArrowUpRight, Compass, Download, FolderOpen, Mail } from "lucide-react";
+import { startTour } from "@/components/shell/portfolio-tour";
 import { AppContent, AppScaffold, AppToolbar } from "@/components/apps/app-layout";
 import { photographyAssets, profile, quickStats, skills } from "@/data/portfolio";
 import { openFileSystemPath } from "@/lib/launchers";
@@ -50,6 +51,10 @@ export function AboutApp({ window }: AppComponentProps) {
             <h1>{profile.name}</h1>
             <p className="lead">{profile.intro}</p>
           </div>
+          <button type="button" className="pill-button" onClick={startTour}>
+            <Compass size={16} aria-hidden="true" />
+            Take the tour
+          </button>
         </section>
 
         {/* Positioning + How I work */}
