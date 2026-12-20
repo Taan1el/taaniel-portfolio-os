@@ -104,6 +104,24 @@ describe("the desktop", () => {
     expect(onActivate.mock.calls[0][0]).toMatchObject({ label: "About", path: "/Desktop/About.lnk" });
   });
 
+  it("cancels the icon launch timer on unmount", () => {
+    const schedule = vi.spyOn(window, "setTimeout");
+    const cancel = vi.spyOn(window, "clearTimeout");
+    try {
+      const { unmount } = render(<Desktop onActivateEntry={vi.fn()} />);
+      fireEvent.doubleClick(icon("About"));
+      expect(icon("About").classList.contains("is-launching")).toBe(true);
+      const launch = schedule.mock.calls.findIndex(([, delay]) => delay === 400);
+      expect(launch).toBeGreaterThanOrEqual(0);
+
+      unmount();
+      expect(cancel).toHaveBeenCalledWith(schedule.mock.results[launch].value);
+    } finally {
+      schedule.mockRestore();
+      cancel.mockRestore();
+    }
+  });
+
   it("opens on a single tap with a finger", () => {
     const onActivate = vi.fn();
     render(<Desktop onActivateEntry={onActivate} />);
