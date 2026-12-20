@@ -45,6 +45,13 @@ jobs:
       - name: Build GitHub Pages bundle
         run: npm run build:gh
 
+      - name: Keep the previous release's lazy imports for open tabs
+        run: |
+          if git ls-remote --exit-code origin refs/heads/gh-pages; then
+            git fetch --depth=1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+            node scripts/retain-pages-chunks.mjs
+          fi
+
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
