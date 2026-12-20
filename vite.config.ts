@@ -7,13 +7,13 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "src"),
+      "@": path.resolve(import.meta.dirname, "src"),
     },
   },
   test: {
     environment: "jsdom",
     exclude: [
-      "node_modules/**",
+      "**/node_modules/**",
       ".claude/**",
     ],
   },
