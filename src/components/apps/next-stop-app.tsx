@@ -114,7 +114,7 @@ export function NextStopApp({ window: appWindow }: AppComponentProps) {
       <div className={`embedded-game__viewport ${status === "ready" ? "is-loaded" : ""}`}>
         {status === "loading" && <div className="embedded-game__loading" role="status"><strong>Preparing the valley…</strong><p>{slow ? "First launch can take up to a minute while the browser prepares the glyph renderer." : "Loading the local railway. No server or account needed."}</p></div>}
         {status === "error" && <div className="embedded-game__error" role="alert"><strong>The railway could not start</strong><p>Next Stop needs WebGL2. Try Reload or Open full page.</p></div>}
-        <iframe key={reload} ref={frameRef} className="embedded-game__frame" src={gameUrl} title="Next Stop game" allow="autoplay; fullscreen" allowFullScreen sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads" onLoad={loaded} />
+        <iframe key={reload} ref={frameRef} className="embedded-game__frame" src={gameUrl} title="Next Stop game" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-downloads" onLoad={loaded} />
       </div>
     </ArcadeGameShell>
   );
