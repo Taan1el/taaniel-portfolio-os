@@ -1,4 +1,5 @@
 import { resolvePublicAssetUrl } from "@/lib/assets";
+import runtimeUrl from "v86/build/libv86.mjs?url";
 import type { VirtualFile } from "@/types/system";
 
 export const V86_BIOS_PATH = resolvePublicAssetUrl("assets/v86/seabios.bin");
@@ -9,7 +10,8 @@ let v86RuntimePromise: Promise<typeof import("v86")> | null = null;
 
 export function loadV86Runtime() {
   if (!v86RuntimePromise) {
-    v86RuntimePromise = import("v86");
+    // Let the browser load the prebuilt module without bundling its Node-only fallbacks.
+    v86RuntimePromise = import(/* @vite-ignore */ runtimeUrl);
   }
 
   return v86RuntimePromise;
