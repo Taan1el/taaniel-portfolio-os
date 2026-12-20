@@ -149,7 +149,7 @@ export function DocumentsApp({ window: appWindow }: AppComponentProps) {
     }
   };
 
-  const status = !document_.file ? "Draft, kept in this browser" : document_.readOnly ? `${document_.file.name} · Read-only` : `${document_.file.name} · ${document_.status === "unsaved" ? "Saving" : "Saved"}`;
+  const status = !document_.file ? "Draft, kept in this browser" : `${document_.file.name} · ${document_.saveLabel}`;
   const keepCaret = (event: React.MouseEvent) => event.preventDefault();
 
   return (

@@ -22,6 +22,7 @@ interface DocumentOptions {
  */
 export function useDocumentFile(appWindow: AppWindow, { defaultName, extension, mimeType }: DocumentOptions) {
   const writeFile = useFileSystemStore((state) => state.writeFile);
+  const persistenceFailed = useFileSystemStore((state) => state.persistenceFailed);
   const updateProcess = useProcessStore((state) => state.updateProcess);
   const setWindowTitle = useWindowStore((state) => state.setWindowTitle);
   const [createdPath, setCreatedPath] = useState<string | null>(null);
@@ -82,5 +83,7 @@ export function useDocumentFile(appWindow: AppWindow, { defaultName, extension, 
     [appWindow.id, appWindow.payload, appWindow.processId, defaultName, extension, file, flush, mimeType, readOnly, setWindowTitle, updateProcess, writeFile]
   );
 
-  return { file, path, readOnly, status, change, save, name: file?.name ?? defaultName };
+  const saveLabel = readOnly ? "Read-only" : status === "unsaved" ? "Saving" :
+    persistenceFailed ? "Save failed. Changes only available this session." : "Saved";
+  return { file, path, readOnly, status, saveLabel, change, save, name: file?.name ?? defaultName };
 }

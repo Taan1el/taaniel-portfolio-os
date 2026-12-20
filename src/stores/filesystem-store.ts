@@ -35,6 +35,7 @@ import { TRASH_PATH, ensureSystemWorkspace } from "@/lib/system-workspace";
 import type { FileNode, FileSystemRecord, VirtualNode } from "@/types/system";
 
 interface FileSystemState {
+  persistenceFailed: boolean;
   nodes: FileSystemRecord;
   initialized: boolean;
   initialize: () => Promise<void>;
@@ -193,7 +194,12 @@ function emitMoves(moves: FileSystemMove[]) {
 async function persistNodes(nodes: FileSystemRecord) {
   try {
     await saveFileSystem(nodes);
+    // Each write stores the entire disk, including edits from a failed save.
+    if (useFileSystemStore.getState().persistenceFailed) {
+      useFileSystemStore.setState({ persistenceFailed: false });
+    }
   } catch {
+    useFileSystemStore.setState({ persistenceFailed: true });
     // Non-fatal — IndexedDB may be unavailable (private browsing, quota, etc.)
     // The app continues with in-memory state for this session.
   }
@@ -216,6 +222,7 @@ export function sanitizeStoredNodes(stored: unknown): FileSystemRecord | null {
 }
 
 export const useFileSystemStore = create<FileSystemState>((set, get) => ({
+  persistenceFailed: false,
   nodes: {},
   initialized: false,
   initialize: async () => {

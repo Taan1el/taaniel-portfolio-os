@@ -456,7 +456,7 @@ export function SpreadsheetApp({ window: appWindow }: AppComponentProps) {
 
       <footer className="sheet__status">
         <span>
-          {document_.file ? `${document_.file.name} · ${document_.status === "unsaved" ? "Saving" : "Saved"}` : "Draft, kept in this browser"}
+          {document_.file ? `${document_.file.name} · ${document_.saveLabel}` : "Draft, kept in this browser"}
           {notice ? ` · ${notice}` : ""}
         </span>
         {summary.count > 1 ? (

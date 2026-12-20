@@ -82,6 +82,17 @@ describe("filesystem-store", () => {
   });
 
   describe("writeFile", () => {
+    it("keeps edits in memory until a later disk write succeeds", async () => {
+      const { set } = await import("idb-keyval");
+      vi.mocked(set).mockRejectedValueOnce(new Error("Quota exceeded"));
+      const { writeFile, readFile } = useFileSystemStore.getState();
+      await writeFile("/Documents/notes.txt", "latest");
+      expect(useFileSystemStore.getState().persistenceFailed).toBe(true);
+      expect(readFile("/Documents/notes.txt")?.content).toBe("latest");
+      await writeFile("/Documents/notes.txt", "latest");
+      expect(useFileSystemStore.getState().persistenceFailed).toBe(false);
+    });
+
     it("creates a new file", async () => {
       await useFileSystemStore.getState().writeFile("/Documents/new.txt", "body");
       const file = useFileSystemStore.getState().readFile("/Documents/new.txt");

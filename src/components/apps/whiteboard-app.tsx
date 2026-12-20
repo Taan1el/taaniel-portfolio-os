@@ -499,7 +499,7 @@ export function WhiteboardApp({ window: appWindow }: AppComponentProps) {
           {shapes.length} {shapes.length === 1 ? "item" : "items"}
           {notice ? ` · ${notice}` : ""}
         </span>
-        <span>{document_.file ? `${document_.file.name} · ${document_.status === "unsaved" ? "Saving" : document_.readOnly ? "Read-only" : "Saved"}` : "Draft, kept in this browser"}</span>
+        <span>{document_.file ? `${document_.file.name} · ${document_.saveLabel}` : "Draft, kept in this browser"}</span>
       </footer>
     </div>
   );
