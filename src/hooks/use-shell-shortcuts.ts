@@ -51,7 +51,7 @@ export function useShellShortcuts({
 
       if (event.altKey && event.key === "F4" && activeWindowId) {
         event.preventDefault();
-        onCloseActiveWindow(activeWindowId);
+        if (!event.repeat) onCloseActiveWindow(activeWindowId);
         return;
       }
 
@@ -70,7 +70,7 @@ export function useShellShortcuts({
       // Alt+F4 usually closes the browser on Windows, so this is the dependable one.
       if (event.altKey && event.shiftKey && event.code === "KeyW" && activeWindowId) {
         event.preventDefault();
-        onCloseActiveWindow(activeWindowId);
+        if (!event.repeat) onCloseActiveWindow(activeWindowId);
         return;
       }
 
