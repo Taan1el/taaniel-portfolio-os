@@ -55,7 +55,7 @@ function matchModeLabel(result: ShellSearchResult) {
   }
 }
 
-export function getShellSearchHint(aiStatus: ShellAiSearchStatus, aiEnabled: boolean) {
+function getShellSearchHint(aiStatus: ShellAiSearchStatus, aiEnabled: boolean) {
   if (!aiEnabled) {
     return "Local search is ready. Type at least 3 characters to enable AI-assisted reranking.";
   }
