@@ -17,6 +17,7 @@ export function sanitizeRichText(input: string) {
     ALLOWED_URI_REGEXP: /^(?:https?:|mailto:)/i,
     RETURN_DOM_FRAGMENT: true,
   });
+  if (!fragment) return "";
 
   fragment.querySelectorAll<HTMLElement>("[style]").forEach((element) => {
     const align = ALIGNMENT.exec(element.getAttribute("style") ?? "");
