@@ -6,7 +6,8 @@ import {
   skills,
   socialLinks,
 } from "@/data/portfolio";
-import { getAppRegistry } from "@/lib/app-registry";
+import { getAppDefinition, getAppRegistry } from "@/lib/app-registry";
+import { primaryGameIds } from "@/lib/games";
 import { getFileAssociationDescriptor, isTextLikeExtension } from "@/lib/file-registry";
 import { normalizePath } from "@/lib/filesystem";
 import { isNotesPath } from "@/lib/notes";
@@ -904,7 +905,8 @@ function buildPortfolioEntries(nodes: FileSystemRecord) {
 
 export function buildShellSearchIndex(nodes: FileSystemRecord): ShellSearchIndex {
   const apps = getAppRegistry();
-  const appEntries = buildAppEntries(apps);
+  const hiddenGames = primaryGameIds.map(getAppDefinition).filter((game) => game.hidden);
+  const appEntries = buildAppEntries([...apps, ...hiddenGames]);
   const settingsEntries = buildSettingsEntries(apps);
   const fileEntries = buildFileEntries(nodes);
   const linkEntries = buildLinkEntries();

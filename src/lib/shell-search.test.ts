@@ -10,6 +10,11 @@ import {
 } from "@/lib/shell-search";
 
 describe("shell search", () => {
+  it.each(["snake", "tetris"])("launches %s ahead of the games README", (appId) => {
+    const index = buildShellSearchIndex(buildSeedFileSystem());
+    expect(getTopSearchResult(queryShellSearch(index, appId))?.action).toMatchObject({ type: "launch-app", appId });
+  });
+
   it("indexes apps, files, links, and portfolio content", () => {
     const index = buildShellSearchIndex(buildSeedFileSystem());
     const sections = queryShellSearch(index, "music");
