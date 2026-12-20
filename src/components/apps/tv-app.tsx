@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import Hls from "hls.js";
+import type Hls from "hls.js";
+import hlsUrl from "hls.js/dist/hls.min.mjs?url";
 import {
   ChevronDown,
   ChevronUp,
@@ -177,7 +178,17 @@ export function TvApp({ window: appWindow }: AppComponentProps) {
       if (tuned) markOffAir(channel.id);
     };
 
-    if (channel.kind === "tv" && Hls.isSupported()) {
+    const play = () => {
+      void media.play().catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        fail();
+      });
+    };
+
+    const playHls = async () => {
+      const { default: Hls }: typeof import("hls.js") = await import(/* @vite-ignore */ hlsUrl);
+      if (!tuned) return;
+      if (!Hls.isSupported()) return fail();
       hls = new Hls({ maxBufferLength: 20, capLevelToPlayerSize: true });
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (!data.fatal) return;
@@ -194,15 +205,16 @@ export function TvApp({ window: appWindow }: AppComponentProps) {
       });
       hls.loadSource(channel.url);
       hls.attachMedia(media);
+      play();
+    };
+
+    if (channel.kind === "tv" && !media.canPlayType("application/vnd.apple.mpegurl")) {
+      void playHls().catch(fail);
     } else {
       // Safari plays HLS by itself, and radio is a plain audio stream.
       media.src = channel.url;
+      play();
     }
-
-    void media.play().catch((error: unknown) => {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      fail();
-    });
 
     // Only for a channel that never starts. One that played and is rebuffering is not off air.
     const watchdog = globalThis.setTimeout(() => {
