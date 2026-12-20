@@ -109,7 +109,9 @@ export function DocumentsApp({ window: appWindow }: AppComponentProps) {
 
   const exportHtml = async () => {
     const path = await writeFile(`/Documents/${title}.html`, documentPage(title, currentHtml()), { extension: "html", mimeType: "text/html", uniqueName: true });
-    setNotice(`Saved ${path.split("/").pop()} to Documents`);
+    setNotice(useFileSystemStore.getState().persistenceFailed
+      ? "Export only available this session"
+      : `Saved ${path.split("/").pop()} to Documents`);
   };
 
   const openLink = () => {

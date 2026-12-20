@@ -302,7 +302,9 @@ export function SpreadsheetApp({ window: appWindow }: AppComponentProps) {
 
   const exportCsv = async () => {
     const path = await createFile(`/Documents/${document_.name.replace(/\.[^.]+$/, "")}.csv`, toCsv(values, data), { extension: "csv", mimeType: "text/csv", uniqueName: true });
-    setNotice(`Saved ${path.split("/").pop()} to Documents`);
+    setNotice(useFileSystemStore.getState().persistenceFailed
+      ? "Export only available this session"
+      : `Saved ${path.split("/").pop()} to Documents`);
   };
 
   const importCsv = async (file: File | undefined) => {

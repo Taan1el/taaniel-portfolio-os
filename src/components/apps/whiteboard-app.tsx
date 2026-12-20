@@ -375,7 +375,9 @@ export function WhiteboardApp({ window: appWindow }: AppComponentProps) {
     context.fillRect(0, 0, width, height);
     context.drawImage(image, 0, 0);
     await createBinaryFile("/Documents", `${document_.name.replace(/\.[^.]+$/, "")}.png`, canvas.toDataURL("image/png"), "image/png", "png");
-    setNotice("PNG saved to Documents");
+    setNotice(useFileSystemStore.getState().persistenceFailed
+      ? "Export only available this session"
+      : "PNG saved to Documents");
   };
 
   const selectedBox = current ? boundsOf(current) : null;
