@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useRef } from "react";
 import {
   formatDateTime,
   formatDetailsSize,
@@ -22,6 +22,24 @@ export interface ExplorerItemHandlers {
   onDoubleClick: (node: FileNode) => void;
   onCommitRename: (node: FileNode, nextName: string) => void;
   onCancelRename: () => void;
+}
+
+function useItemActivation(node: FileNode, renaming: boolean, onPress: ExplorerItemHandlers["onPointerDown"], open: ExplorerItemHandlers["onDoubleClick"]) {
+  const touch = useRef(false);
+  return {
+    onPointerDown(event: React.PointerEvent) {
+      touch.current = event.pointerType === "touch";
+      onPress(node, event);
+    },
+    onClick(event: React.MouseEvent) {
+      event.stopPropagation();
+      if (touch.current && !renaming) open(node);
+    },
+    onDoubleClick(event: React.MouseEvent) {
+      event.stopPropagation();
+      if (!touch.current && !renaming) open(node);
+    },
+  };
 }
 
 export interface ExplorerItemProps extends ExplorerItemHandlers {
@@ -95,13 +113,7 @@ export const ExplorerGridItem = memo(function ExplorerGridItem({
       tabIndex={-1}
       title={label}
       {...getItemDropProps(node, windowId, inTrash)}
-      onPointerDown={(event) => onPointerDown(node, event)}
-      // The press already did the selecting; this only keeps the click from reaching the background.
-      onClick={(event) => event.stopPropagation()}
-      onDoubleClick={(event) => {
-        event.stopPropagation();
-        onDoubleClick(node);
-      }}
+      {...useItemActivation(node, renaming, onPointerDown, onDoubleClick)}
       onContextMenu={(event) => onContextMenu(node, event)}
       onKeyDown={(event) => {
         // Enter belongs to the Explorer, which opens the whole selection.
@@ -166,12 +178,7 @@ export const ExplorerListItem = memo(function ExplorerListItem({
       tabIndex={-1}
       title={label}
       {...getItemDropProps(node, windowId, inTrash)}
-      onPointerDown={(event) => onPointerDown(node, event)}
-      onClick={(event) => event.stopPropagation()}
-      onDoubleClick={(event) => {
-        event.stopPropagation();
-        onDoubleClick(node);
-      }}
+      {...useItemActivation(node, renaming, onPointerDown, onDoubleClick)}
       onContextMenu={(event) => onContextMenu(node, event)}
     >
       <span className="w11-details__cell w11-details__name" role="gridcell">
