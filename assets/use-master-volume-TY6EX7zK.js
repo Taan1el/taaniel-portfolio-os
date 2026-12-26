@@ -1,0 +1,1 @@
+import{gn as e,yn as t}from"./index-BGTRlFjA.js";import{t as n}from"./master-volume-0L_Y9HGw.js";var r=t(e(),1);function i(e,t=1,i){let a=r.useRef(t),o=r.useRef(null);r.useEffect(()=>{let t=e.current;if(!t)return;let r=n(t,()=>a.current);return o.current=r,()=>{r.detach(),o.current=null}},[e,i]),r.useEffect(()=>{a.current=t,o.current?.sync()},[t])}export{i as t};
