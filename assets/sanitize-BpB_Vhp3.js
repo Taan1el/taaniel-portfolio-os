@@ -1,0 +1,1 @@
+import{t as e}from"./purify.es-CYDWsfyk.js";var t=null;function n(n){if(!n)return``;let r=typeof window>`u`?null:t||=e(window);return r?r.sanitize(n,{USE_PROFILES:{html:!0},FORBID_TAGS:[`script`,`style`]}):n}export{n as t};
